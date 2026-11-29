@@ -289,7 +289,7 @@ function wrap(text, max) {
 
 // ================= shaders =================
 // ---- breathing: the settings Joseph chose in the sketch (speed 47, breath 100, spread 47)
-const BREATH = { rate: .05 + .47 * 1.6, depth: 1, spread: .47 * 2.2, reach: 1.1 };
+const BREATH = { rate: .05 + .47 * 1.6, depth: 1, spread: .47 * 2.2, reach: 2.2 };   // reach: how far a breath swells, in screenshot pixels
 const VS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`;
 const BICUBIC = `
   vec4 cubicW(float v){ vec4 n = vec4(1.,2.,3.,4.) - v; vec4 s = n*n*n; float x = s.x, y = s.y - 4.*s.x, z = s.z - 4.*s.y + 6.*s.x; return vec4(x, y, z, 6. - x - y - z) / 6.; }
