@@ -311,9 +311,9 @@ const FACE_FS = `
   uniform sampler2D tSub; uniform float uOpacity, uSpread, uReach, uBT, uBDepth, uPhase, uEm; uniform vec3 uFg, uBg; uniform vec2 uTexSize;
   varying vec2 vUv;
   ${BICUBIC}
-  float chan(vec2 p, int k){ vec3 t = texture2D(tSub, p).rgb; return k == 0 ? t.r : (k == 1 ? t.g : t.b); }
+  float chan(vec2 p, int k){ vec3 t = textureLod(tSub, p, 0.).rgb; return k == 0 ? t.r : (k == 1 ? t.g : t.b); }   // fixed sharpness: no seam along the triangle edge
   float swell(float c, vec2 p, int k, float b){
-    float r = abs(b) * uReach; if (r < .01) return c;
+    float r = max(abs(b) * uReach, .001);
     float e = c;
     for (int i = 0; i < 8; i++) { float a = float(i) * .7853982; float v = chan(p + vec2(cos(a), sin(a)) * r / uTexSize, k); e = b > 0. ? max(e, v) : min(e, v); }
     return e;
